@@ -1,0 +1,75 @@
+#include <stdio.h>
+
+char board[9] = {'1','2','3','4','5','6','7','8','9'};
+char currentPlayer = 'X';
+
+/* Function to display the board */
+void displayBoard() {
+    printf("\n");
+    printf(" %c | %c | %c\n", board[0], board[1], board[2]);
+    printf("---|---|---\n");
+    printf(" %c | %c | %c\n", board[3], board[4], board[5]);
+    printf("---|---|---\n");
+    printf(" %c | %c | %c\n", board[6], board[7], board[8]);
+    printf("\n");
+}
+
+/* Function to check winner */
+int checkWin() {
+    int winCombos[8][3] = {
+        {0,1,2}, {3,4,5}, {6,7,8},
+        {0,3,6}, {1,4,7}, {2,5,8},
+        {0,4,8}, {2,4,6}
+    };
+
+    for (int i = 0; i < 8; i++) {
+        if (board[winCombos[i][0]] == board[winCombos[i][1]] &&
+            board[winCombos[i][1]] == board[winCombos[i][2]]) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* Function to check draw */
+int checkDraw() {
+    for (int i = 0; i < 9; i++) {
+        if (board[i] != 'X' && board[i] != 'O')
+            return 0;
+    }
+    return 1;
+}
+
+int main() {
+    int choice;
+
+    while (1) {
+        displayBoard();
+        printf("Player %c, enter your move (1-9): ", currentPlayer);
+        scanf("%d", &choice);
+
+        if (choice < 1 || choice > 9 ||
+            board[choice - 1] == 'X' || board[choice - 1] == 'O') {
+            printf("Invalid move! Try again.\n");
+            continue;
+        }
+
+        board[choice - 1] = currentPlayer;
+
+        if (checkWin()) {
+            displayBoard();
+            printf("🎉 Player %c wins!\n", currentPlayer);
+            break;
+        }
+
+        if (checkDraw()) {
+            displayBoard();
+            printf("🤝 Game Draw!\n");
+            break;
+        }
+
+        currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+    }
+
+    return 0;
+}
